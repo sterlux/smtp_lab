@@ -166,25 +166,36 @@ Cada equipo debe:
 
 ## 🧠 Preguntas de análisis
 
-- 1️⃣ ¿Qué función cumple server.ehlo() dentro del flujo SMTP del programa?
+1️⃣ ¿Qué función cumple server.ehlo() dentro del flujo SMTP del programa?
+El cliente manda el comando ehlo con su nombre y el servidor responde con el código 250 y una lista de qué capacidades soporta
 
-- 2️⃣ ¿Qué diferencia práctica existe entre usar msg.set_content() y msg.add_alternative() en la construcción del mensaje?
+2️⃣ ¿Qué diferencia práctica existe entre usar msg.set_content() y msg.add_alternative() en la construcción del mensaje?
+El msg.set_content() sirve para el contenido principal del texto, msg.add_alternative() es una forma alternativa de este normalmente HTML
 
-- 3️⃣ ¿Qué sucede internamente cuando se ejecuta server.send_message(msg)?
+3️⃣ ¿Qué sucede internamente cuando se ejecuta server.send_message(msg)?
+Convierte el objeto de python en un SMTP y ejecuta los comandos necesarios para enviar un email
 
-- 4️⃣ ¿Por qué el método starttls() necesita un contexto creado con ssl.create_default_context()?
+4️⃣ ¿Por qué el método starttls() necesita un contexto creado con ssl.create_default_context()?
+Que versiones de TLS están permitidas, certificados en que confiar, configuraciones de seguridad, etc..
 
-- 5️⃣ ¿Qué tipo de información imprime server.set_debuglevel(1) durante la ejecución?
+5️⃣ ¿Qué tipo de información imprime server.set_debuglevel(1) durante la ejecución?
+Imprime todo el diálogo entre el cliente y el servidor, incluyendo comandos por parte del cliente, respuestas del server y en general, el flujo completo del envío de correo, sirviendo de ayuda al momento de identificar problemas en el sistema, ya sean de conexión, autenticación o envío.
 
-- 6️⃣ ¿Cómo se codifica el archivo adjunto cuando se agrega con msg.add_attachment()?
+6️⃣ ¿Cómo se codifica el archivo adjunto cuando se agrega con msg.add_attachment()?
+Se lee como bytes, se adjunta como maintype="application", subtype="octet-stream" y python lo codifica en base 64.
 
-- 7️⃣ ¿Qué ventaja tiene usar la estructura with smtplib.SMTP(...) as server: en lugar de abrir y cerrar la conexión manualmente?
+7️⃣ ¿Qué ventaja tiene usar la estructura with smtplib.SMTP(...) as server: en lugar de abrir y cerrar la conexión manualmente?
+Permite una conexión más segura. El with vaa permitir que la conexión se cierre de forma automática al finalizar el bloque de código, aun cuando ocurra una excepción en la ejecución. Con esto se evita la fuga de recursos, conexiones abiertas y el programa es más robusto.
 
-- 8️⃣ ¿Qué impacto tiene el parámetro timeout al crear la conexión SMTP?
+8️⃣ ¿Qué impacto tiene el parámetro timeout al crear la conexión SMTP?
+Establece el tiempo, en este caso en segundos que debe esperar el programa para tener una respuesta del servidor antes de que termine y lance una excepción. Cuando no se tiene un timeout el programa se puede quedar esperando hasta el infinito, sin ninguna respuesta. Contrario a cuando tiene un timeout que ayuda a que falle rápido y se pueda manejar mejor los errores.
 
-- 9️⃣ ¿Qué función cumple el método server.login() y en qué escenarios es necesario?
+9️⃣ ¿Qué función cumple el método server.login() y en qué escenarios es necesario?
+Envía las credenciales, en este caso usuario y contraseña, cifradas al servidor para autenticarte. Es necesario cuando se enfrentan a escenarios de retransmisión, como lo pueden ser los servicios modernos de correo electrónico, lo cual piden esos parámetros para asegurarse que nadie utilice sus servidores como plataforma para spam.
 
-- 🔟 ¿Por qué el programa obtiene la contraseña desde una variable de entorno en lugar de definirla directamente en el código?
+🔟 ¿Por qué el programa obtiene la contraseña desde una variable de entorno en lugar de definirla directamente en el código?
+Para no mostrar datos sensibles y dar acceso a todos aquellos que lleguen a mirar el repositorio en github. Se reduce el riesgo de filtrado de información y permite cumplir con estándares de seguridad. Además ayuda a tener una mayor capacidad de flexibilidad al solo estar cambiando el entorno y no el código fuente.
+
 
 ---
 
