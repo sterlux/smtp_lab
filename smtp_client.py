@@ -122,8 +122,6 @@ def main():
             raise SystemExit("attach mode requires --attach /path/to/file")
         add_attachment(msg, args.attach)
 
-    print(msg)
-
     password = os.environ.get(args.pass_env) if args.pass_env else None
 
     send_smtp(
