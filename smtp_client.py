@@ -77,7 +77,7 @@ def send_smtp(
 def main():
     parser = argparse.ArgumentParser(description="SMTP Lab client (Python)")
     parser.add_argument("--host", default="localhost")
-    parser.add_argument("--port", type=int, default=0000)
+    parser.add_argument("--port", type=int, default=1025)
 
     parser.add_argument("--from_addr", default="sender@example.com")
     parser.add_argument("--to_addr", default="student@example.com")
@@ -121,6 +121,8 @@ def main():
         if not args.attach:
             raise SystemExit("attach mode requires --attach /path/to/file")
         add_attachment(msg, args.attach)
+
+    print(msg)
 
     password = os.environ.get(args.pass_env) if args.pass_env else None
 
